@@ -201,7 +201,7 @@ test("official SDK sends Token auth and persistent idempotency, treats 507 repla
       },
     });
   const bot = await sdk.bots.create(
-    { meeting_link: "https://meet.google.com/abc-defg-hij", bot_name: "Kit" },
+    { meeting_link: "https://meet.google.com/qhv-rnzw-ktp", bot_name: "Kit" },
     { idempotencyKey: "stable-uuid" },
   );
   assert.equal(bot.bot_id, "bot-1");

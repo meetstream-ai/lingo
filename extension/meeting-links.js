@@ -6,7 +6,7 @@ function roomDetails(value) {
   if(url.hostname==='meet.google.com') {
     const match=/^\/(?:meet\/)?([a-z]{3}-[a-z]{4}-[a-z]{3})\/?$/i.exec(url.pathname);
     if(match){url.pathname='/'+match[1].toLowerCase();return {url,key:`meet.google.com${url.pathname}`};}
-    throw Error('Join a Google Meet call first, then open Lingo on that call tab. Use its invitation, such as https://meet.google.com/abc-defg-hij; the Meet homepage is not a call.');
+    throw Error('Join a Google Meet call first, then open Lingo on that call tab. Use its invitation, such as https://meet.google.com/qhv-rnzw-ktp; the Meet homepage is not a call.');
   }
   if(url.hostname==='zoom.us' || url.hostname.endsWith('.zoom.us')) {
     const match=/^\/(?:[jsw]\/(\d{9,11})|wc\/(\d{9,11})(?:\/(?:join|start))?|wc\/join\/(\d{9,11}))\/?$/.exec(url.pathname);

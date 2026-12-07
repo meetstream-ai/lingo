@@ -65,7 +65,7 @@ test("validation rejects unsupported providers, target lists and unsafe meeting 
     validateMeeting({
       title: "Meeting",
       mode: "live",
-      meetingLink: "https://us02web.zoom.us/j/123456789",
+      meetingLink: "https://us02web.zoom.us/j/95028437166",
     }).mode,
     "live",
   );
@@ -344,7 +344,7 @@ test("current Nova-3 supports Hindi and Tamil with matching live and post-call p
 });
 
 test('expanded providers enforce platform/model/source compatibility and preserve originals', () => {
-  const base = { title: 'Meeting', mode: 'live', meetingLink: 'https://meet.google.com/abc-defg-hij', targets: ['en','hi','ta','es','fr','de','ja','ar'] };
+  const base = { title: 'Meeting', mode: 'live', meetingLink: 'https://meet.google.com/qhv-rnzw-ktp', targets: ['en','hi','ta','es','fr','de','ja','ar'] };
   const jig = validateMeeting({ ...base, source: 'auto', liveProvider: 'jigsawstack_streaming', postCallProvider: 'jigsawstack', translationProvider: 'jigsawstack' });
   const payload = botPayload({ ...jig, id:'m',liveToken:'token'}, 'https://kit.example');
   assert.deepEqual(Object.keys(payload.recording_config.transcript.provider), ['jigsawstack_streaming','jigsawstack']);
