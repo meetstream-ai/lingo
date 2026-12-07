@@ -98,7 +98,7 @@ test("complete live pipeline: bot creation, durable webhook, translations, dedup
     let res = await kit.request("/api/meetings", {
       title: "Real acceptance",
       mode: "live",
-      meetingLink: "https://meet.google.com/abc-defg-hij",
+      meetingLink: "https://meet.google.com/qhv-rnzw-ktp",
       targets: ["en", "hi"],
     });
     assert.equal(res.status, 201);
@@ -280,7 +280,7 @@ test("retryable translation failure retains originals and records failure instea
       await kit.request("/api/meetings", {
         title: "Failure case",
         mode: "live",
-        meetingLink: "https://meet.google.com/abc-defg-hij",
+        meetingLink: "https://meet.google.com/qhv-rnzw-ktp",
         targets: ["en"],
       })
     ).json();
@@ -346,7 +346,7 @@ test("live creation is blocked without credentials and invalid review/receipt pa
         await kit.request("/api/meetings", {
           title: "Live",
           mode: "live",
-          meetingLink: "https://meet.google.com/abc-defg-hij",
+          meetingLink: "https://meet.google.com/qhv-rnzw-ktp",
         })
       ).status,
       409,
@@ -378,7 +378,7 @@ const liveEnv = {
 const liveInput = {
   title: "Lifecycle regression",
   mode: "live",
-  meetingLink: "https://meet.google.com/abc-defg-hij",
+  meetingLink: "https://meet.google.com/qhv-rnzw-ktp",
   source: "hi",
   targets: ["hi"],
 };
@@ -1516,7 +1516,7 @@ test('automatic text detection does not trust an incorrect ASR language hint', a
   let body;
   const kit=await launch({env:{PUBLIC_ORIGIN:'https://kit.example',MEETSTREAM_API_KEY:'key',GOOGLE_TRANSLATE_API_KEY:'key'},meetstream:{bots:{create:async()=>({bot_id:'auto-bot'})}},fetchImpl:async(_url,options)=>{body=JSON.parse(options.body);return Response.json({data:{translations:[{translatedText:'Hello',detectedSourceLanguage:'hi'}]}})}});
   try {
-    const m=await(await kit.request('/api/meetings',{title:'Auto source',mode:'live',meetingLink:'https://meet.google.com/abc-defg-hij',targets:['en'],source:'auto'})).json();
+    const m=await(await kit.request('/api/meetings',{title:'Auto source',mode:'live',meetingLink:'https://meet.google.com/qhv-rnzw-ktp',targets:['en'],source:'auto'})).json();
     await waitFor(()=>kit.store.meeting(m.id).botId);
     const saved=kit.store.meeting(m.id);
     await kit.request(`/webhooks/live/${m.id}/${saved.liveToken}`,{bot_id:saved.botId,transcript:'नमस्ते',language_code:'en',speakerName:'Test',start_time:0,end_time:1});
@@ -1536,7 +1536,7 @@ test('missing speech keys during bot creation update managed connection diagnost
   }}}});
   try {
     for (const provider of ['deepgram','assemblyai','jigsawstack']) {
-      const response = await kit.request('/api/meetings',{title:`Missing ${provider}`,mode:'live',meetingLink:'https://meet.google.com/abc-defg-hij',source:provider==='assemblyai'?'en':'hi',liveProvider:provider+'_streaming',postCallProvider:provider});
+      const response = await kit.request('/api/meetings',{title:`Missing ${provider}`,mode:'live',meetingLink:'https://meet.google.com/qhv-rnzw-ktp',source:provider==='assemblyai'?'en':'hi',liveProvider:provider+'_streaming',postCallProvider:provider});
       assert.equal(response.status,201);
       const m = await response.json();
       await waitFor(()=>kit.store.meeting(m.id)?.status==='failed');

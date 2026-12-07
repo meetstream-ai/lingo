@@ -4,7 +4,7 @@ import {createApp} from '../../server/app.js';
 import {resolve} from 'node:path';
 import {mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
-const fixtureMeeting={id:'language-part',title:'GTM sync-up',mode:'live',source:'hi',targets:['en'],liveProvider:'deepgram_streaming',postCallProvider:'deepgram',translationProvider:'google',meetingLink:'https://meet.google.com/abc-defg-hij',createdAt:Date.now(),botId:'previous-bot',status:'live',postCallStatus:'pending'};
+const fixtureMeeting={id:'language-part',title:'GTM sync-up',mode:'live',source:'hi',targets:['en'],liveProvider:'deepgram_streaming',postCallProvider:'deepgram',translationProvider:'google',meetingLink:'https://meet.google.com/qhv-rnzw-ktp',createdAt:Date.now(),botId:'previous-bot',status:'live',postCallStatus:'pending'};
 function fixture(env={}) {
  return createApp({database:':memory:',startWorker:false,env:{...env,PUBLIC_ORIGIN:'https://kit.example',GOOGLE_TRANSLATE_API_KEY:'fixture'},meetstream:{bots:{remove:async()=>({status:'stopped'}),status:async()=>({status:'Stopped'}),create:async()=>({bot_id:'next-bot'})}},fetchImpl:async()=>Response.json({data:{translations:[{translatedText:'Hello'}]}})});
 }

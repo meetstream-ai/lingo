@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createApp} from '../server/app.js';
 import {hostingChecks} from '../scripts/check-hosting.js';
-const original={id:'part-1',title:'DevRel catch-up',mode:'live',source:'hi',targets:['en'],liveProvider:'deepgram_streaming',postCallProvider:'deepgram',translationProvider:'google',meetingLink:'https://meet.google.com/abc-defg-hij',createdAt:1,botId:'old-bot',status:'live',postCallStatus:'pending'};
+const original={id:'part-1',title:'DevRel catch-up',mode:'live',source:'hi',targets:['en'],liveProvider:'deepgram_streaming',postCallProvider:'deepgram',translationProvider:'google',meetingLink:'https://meet.google.com/qhv-rnzw-ktp',createdAt:1,botId:'old-bot',status:'live',postCallStatus:'pending'};
 async function fixture(fn,{badTranslation=false}={}) {
  const calls=[];let stopped=false;
  const kit=createApp({database:':memory:',startWorker:false,env:{PUBLIC_ORIGIN:'https://kit.example',GOOGLE_TRANSLATE_API_KEY:'fixture'},meetstream:{bots:{remove:async id=>{calls.push(['remove',id]);return {status:'requested'};},status:async()=>({status:stopped?'Stopped':'InMeeting'}),create:async(payload,opts)=>{calls.push(['create',payload,opts]);return {bot_id:'new-bot'};}}},fetchImpl:async()=>badTranslation?Response.json({error:{message:'Key rejected'}},{status:401}):Response.json({data:{translations:[{translatedText:'Hello'}]}})});

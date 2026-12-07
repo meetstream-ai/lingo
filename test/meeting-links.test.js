@@ -3,7 +3,7 @@ import {meetingRoom,meetingInvitation} from '../extension/meeting-links.js';
 import {validateMeeting} from '../server/core.js';
 test('Google Meet, Zoom web join/start, and Teams URL variants share stable room identities',()=>{
  for(const urls of [
-  ['https://meet.google.com/abc-defg-hij','https://meet.google.com/meet/abc-defg-hij?authuser=1','https://meet.google.com/ABC-DEFG-HIJ/'],
+  ['https://meet.google.com/qhv-rnzw-ktp','https://meet.google.com/meet/qhv-rnzw-ktp?authuser=1','https://meet.google.com/QHV-RNZW-KTP/'],
   ['https://us02web.zoom.us/j/12345678901?pwd=secret','https://app.zoom.us/wc/12345678901/join?from=web','https://zoom.us/wc/12345678901/start','https://zoom.us/wc/join/12345678901','https://zoom.us/s/12345678901','https://zoom.us/w/12345678901'],
   ['https://teams.microsoft.com/meet/123456789012?p=private','https://teams.cloud.microsoft/meet/123456789012?webjoin=true&p=private'],
   ['https://teams.microsoft.com/l/meetup-join/19%3ameeting_fixture%40thread.v2/0?context=%7B%7D','https://teams.cloud.microsoft/l/meetup-join/19%3Ameeting_fixture%40thread.v2/0?anon=true&context=%7B%7D']

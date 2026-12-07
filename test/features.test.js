@@ -4,7 +4,7 @@ import {createApp} from '../server/app.js';
 import {meetingSummary} from '../server/summaries.js';
 import {translatedAudio} from '../server/providers.js';
 async function serve(options={}){const kit=createApp({database:':memory:',env:{},startWorker:false,...options});const server=kit.app.listen(0,'127.0.0.1');await new Promise(r=>server.once('listening',r));const base=`http://127.0.0.1:${server.address().port}`;return {...kit,request:(path,body,headers={})=>fetch(base+path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',...headers},...(body?{body:JSON.stringify(body)}:{})}),close:async()=>{await kit.close();server.closeAllConnections();await new Promise(r=>server.close(r));}};}
-const input={title:'Guarded call',mode:'live',meetingLink:'https://meet.google.com/abc-defg-hij',source:'en',targets:['hi'],liveProvider:'deepgram_streaming',postCallProvider:'deepgram',translationProvider:'google'};
+const input={title:'Guarded call',mode:'live',meetingLink:'https://meet.google.com/qhv-rnzw-ktp',source:'en',targets:['hi'],liveProvider:'deepgram_streaming',postCallProvider:'deepgram',translationProvider:'google'};
 test('failed translation probe and known speech failure cannot create meetings or bot jobs',async()=>{
  let probes=0;const kit=await serve({env:{PUBLIC_ORIGIN:'https://kit.example',GOOGLE_TRANSLATE_API_KEY:'private-key'},meetstream:{bots:{}},fetchImpl:async()=>{probes++;return new Response('{}',{status:401});}});
  try{const r=await kit.request('/api/meetings',input);assert.equal(r.status,409);assert.match((await r.json()).error,/No bot was created/);assert.equal(kit.store.meetings().length,0);assert.equal(kit.store.db.prepare('SELECT count(*) AS n FROM jobs').get().n,0);

@@ -36,7 +36,7 @@ test('provider selection searches the real catalog and rejects unsupported live 
   await expect(page.locator('#source-language')).toHaveValue('en');
   await page.locator('select[name=liveProvider]').selectOption('jigsawstack_streaming');
   await expect(page.locator('#post-call-provider')).toHaveValue('jigsawstack');
-  await page.locator('input[name=meetingLink]').fill('https://zoom.us/j/123456789');
+  await page.locator('input[name=meetingLink]').fill('https://zoom.us/j/95028437166');
   await page.getByRole('button',{name:'Join meeting',exact:true}).click();
   await expect(page.locator('#new-error')).toContainText('Google Meet');
   const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze(); expect(axe.violations).toEqual([]);
@@ -50,7 +50,7 @@ test('failed bot creation is explicit and the logo opens home with working Back 
     await page.goto(base+'/workspace');
     await page.getByRole('button',{name:'New meeting',exact:true}).click();
     await page.getByRole('radio',{name:'Real meeting Uses your configured providers'}).check();
-    await page.getByLabel('Meeting URL',{exact:true}).fill('https://meet.google.com/abc-defg-hij');
+    await page.getByLabel('Meeting URL',{exact:true}).fill('https://meet.google.com/qhv-rnzw-ktp');
     await page.getByRole('combobox',{name:'Live transcription',exact:true}).selectOption('deepgram_streaming');
     await page.getByRole('combobox',{name:'Source language',exact:true}).selectOption('hi');
     await page.getByRole('button',{name:'Join meeting',exact:true}).click();
@@ -89,7 +89,7 @@ test('loaded Chrome extension pairs with live webhook pipeline, translates overl
     const extensionId=new URL(worker.url()).host;
     const login=await fetch(`${base}/api/login`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:'extension-e2e-password'})});
     const headers={'Content-Type':'application/json',Cookie:login.headers.get('set-cookie').split(';')[0]};
-    const created=await(await fetch(`${base}/api/meetings`,{method:'POST',headers,body:JSON.stringify({title:'Overlay integration test',mode:'live',source:'ta',targets:['en','hi'],meetingLink:'https://meet.google.com/abc-defg-hij'})})).json();
+    const created=await(await fetch(`${base}/api/meetings`,{method:'POST',headers,body:JSON.stringify({title:'Overlay integration test',mode:'live',source:'ta',targets:['en','hi'],meetingLink:'https://meet.google.com/qhv-rnzw-ktp'})})).json();
     await expect.poll(()=>kit.store.meeting(created.id)?.botId).toBe('extension-bot');
     const grant=await(await fetch(`${base}/api/extension/pairing`,{method:'POST',headers,body:JSON.stringify({meetingId:created.id})})).json();
     const popup=await context.newPage(); await popup.goto(`chrome-extension://${extensionId}/popup.html`);
@@ -105,7 +105,7 @@ test('loaded Chrome extension pairs with live webhook pipeline, translates overl
     await popup.getByLabel('Workspace URL').fill(base); await popup.getByLabel('One-time pairing code').fill(grant.code);
     await popup.getByRole('button',{name:'Connect meeting',exact:true}).click();
     await expect(popup.locator('#meeting-title')).toHaveText('Overlay integration test');
-    await expect(popup.getByRole('link',{name:'Open paired meeting',exact:true})).toHaveAttribute('href','https://meet.google.com/abc-defg-hij');
+    await expect(popup.getByRole('link',{name:'Open paired meeting',exact:true})).toHaveAttribute('href','https://meet.google.com/qhv-rnzw-ktp');
     const popupSelect=await popup.locator('#language').evaluate(el=>{const s=getComputedStyle(el);const a=getComputedStyle(el.parentElement,'::after');return {appearance:s.appearance,padding:s.paddingRight,arrowRight:a.right,arrowTop:a.top,arrowBorder:a.borderRightStyle}});
     expect(popupSelect).toEqual({appearance:'none',padding:'38px',arrowRight:'14px',arrowTop:'22px',arrowBorder:'solid'});
     const popupAxe=await new AxeBuilder({page:popup}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(popupAxe.violations).toEqual([]);
@@ -118,7 +118,7 @@ test('loaded Chrome extension pairs with live webhook pipeline, translates overl
     await popup.getByLabel('Read captions in').selectOption('hi');
     await expect(popup.locator('#status')).toHaveText('Caption language updated.');
     await context.route('https://meet.google.com/**', route=>route.fulfill({contentType:'text/html',headers:{'Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self'; require-trusted-types-for 'script'"},body:'<!doctype html><html lang="en"><head><title>Isolated meeting test fixture</title></head><body><h1>Meeting test fixture</h1><p>This is a simulated meeting page, not a real call.</p></body></html>'}));
-    const meeting=await context.newPage(); await meeting.goto('https://meet.google.com/abc-defg-hij');
+    const meeting=await context.newPage(); await meeting.goto('https://meet.google.com/qhv-rnzw-ktp');
     // Chrome's popup action is represented by its own extension page in this automated harness.
     // Activate the actual meeting tab, then invoke the popup's runtime action.
     const result=await popup.evaluate(async()=>new Promise(resolve=>{

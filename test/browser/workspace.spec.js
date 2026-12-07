@@ -141,7 +141,7 @@ test("mobile layout, keyboard dialog flow and live setup validation", async ({
   await page.getByLabel("Real meeting").check();
   await page
     .getByLabel("Meeting URL")
-    .fill("https://meet.google.com/abc-defg-hij");
+    .fill("https://meet.google.com/qhv-rnzw-ktp");
   await page.getByRole("button", { name: "Join meeting", exact: true }).click();
   await expect(page.locator("#new-error")).toContainText(
     "Choose available speech and translation providers",
